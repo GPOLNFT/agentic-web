@@ -1,0 +1,29 @@
+body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: #1f2328; background: #f6f8fa; }
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { margin: 0 0 8px; font-size: 2rem; }
+h2 { margin-top: 28px; }
+.lead { font-size: 1.1rem; color: #3d4650; }
+footer { margin-top: 40px; color: #59636e; font-size: 0.9rem; }
+.assistant { margin-top: 48px; }
+.assistant-note { color: #59636e; font-size: 0.9rem; }
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #1f2328;
+  --ns-primary: #1d4ed8;
+  --ns-accent: #1d4ed8;
+  --ns-border: #d0d7de;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f6f8fa;
+  --ns-muted: #59636e;
+}
+.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; margin-top: 16px; }
+#agent-app.ns-composed-app [data-ns-slot='chat'] { height: 720px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app input[type='checkbox'], #agent-app input[type='radio'] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app button { margin: 0; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+@media (max-width: 760px) { .assistant-panels { grid-template-columns: 1fr; } }

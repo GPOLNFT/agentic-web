@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>ChainScout: check a token before you trust it</title>
+  <meta name='description' content='A read-only AI assistant that checks token contract risk flags, prices and DeFi TVL from public data.'>
+  <link rel='icon' href='favicon.svg'>
+  <link rel='stylesheet' href='styles.css'>
+  <script type='module' src='site.js'></script>
+</head>
+<body>
+  <main>
+    <h1>ChainScout</h1>
+    <p class='lead'>Paste a chain and a token contract address. The assistant reads public data and tells you which risk flags the contract shows, what the price is and how much value a DeFi protocol holds.</p>
+    <section aria-labelledby='what'>
+      <h2 id='what'>What it checks</h2>
+      <ul>
+        <li>Contract flags: honeypot, hidden owner, mint, pause, blacklist, proxy, taxes and holder concentration.</li>
+        <li>Current USD price with the source's confidence.</li>
+        <li>Total value locked for a DeFi protocol.</li>
+        <li>Chains: ethereum, bsc, polygon, arbitrum, base and optimism.</li>
+      </ul>
+      <p>It does not trade, connect wallets, predict prices or give investment advice. A clean result does not prove a token is safe.</p>
+    </section>
+    <section aria-labelledby='try'>
+      <h2 id='try'>Try these</h2>
+      <ul>
+        <li>Does the token 0xdAC17F958D2ee523a2206206994597C13D831ec7 on ethereum show any contract risk flags?</li>
+        <li>What is the current price of that token on ethereum?</li>
+        <li>How much value is locked in the aave protocol?</li>
+      </ul>
+    </section>
+    <section id='assistant' class='assistant' aria-labelledby='assistant-heading'>
+      <h2 id='assistant-heading'>Ask ChainScout</h2>
+      <p>Ask about a token or a protocol. You bring your own AI key, so the site pays nothing.</p>
+      <p class='assistant-note'>Your messages and the data the assistant reads go to the LLM provider you choose in the settings below. It never asks for a wallet, a private key or a seed phrase.</p>
+      <p id='assistant-status' role='status'>Connecting the assistant... If this message stays, the assistant could not load. You can still read the page.</p>
+      <div id='agent-app'>
+        <div data-ns-slot='header'></div>
+        <div class='assistant-panels'>
+          <div data-ns-slot='chat'></div>
+          <div data-ns-slot='agents'></div>
+        </div>
+        <div data-ns-slot='settings'></div>
+      </div>
+    </section>
+    <footer>
+      <p>Data: GoPlus Security API and DefiLlama. Information only, not financial advice.</p>
+    </footer>
+  </main>
+</body>
+</html>

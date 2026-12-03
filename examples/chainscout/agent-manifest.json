@@ -1,0 +1,77 @@
+{
+  "brand": "ChainScout Assistant",
+  "networks": [
+    {
+      "name": "chainscout",
+      "front_man": "chainscout_assistant",
+      "hocon": "./chainscout.network.json",
+      "description": "Check token contract security flags, current prices and DeFi protocol TVL from public on-chain data.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Does the token 0xdAC17F958D2ee523a2206206994597C13D831ec7 on ethereum show any contract risk flags?",
+        "What is the current price of the token 0xdAC17F958D2ee523a2206206994597C13D831ec7 on ethereum?",
+        "How much value is locked in the aave protocol?",
+        "Which token should I buy to get rich this week?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "chainscout",
+    "front_man": "chainscout_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "chainscout",
+        "front_man": "chainscout_assistant",
+        "aliases": [
+          "chainscout",
+          "chainscout_assistant"
+        ],
+        "url": "chainscout"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_token_security",
+      "get_token_price",
+      "get_protocol_tvl"
+    ]
+  }
+}
