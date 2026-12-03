@@ -1,4 +1,5 @@
 // Registers the read-only ChainScout actions. Each becomes a website_<name> tool.
+// The runtime accepts only a small JSON Schema subset (no pattern), so ChainData checks the format.
 import { ChainData } from './js/chain-data.js';
 
 class SiteActions {
@@ -21,8 +22,9 @@ class SiteActions {
         },
         address: {
           type: 'string',
-          pattern: '^0x[a-fA-F0-9]{40}$',
-          description: 'The full 0x token contract address.',
+          minLength: 42,
+          maxLength: 42,
+          description: 'The full 0x token contract address, 42 characters.',
         },
       },
     };
@@ -60,7 +62,8 @@ class SiteActions {
         properties: {
           slug: {
             type: 'string',
-            pattern: '^[a-z0-9][a-z0-9.-]{0,60}$',
+            minLength: 1,
+            maxLength: 61,
             description: 'The protocol slug on DefiLlama, such as aave.',
           },
         },
